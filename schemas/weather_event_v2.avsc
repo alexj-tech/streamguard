@@ -1,0 +1,18 @@
+{
+  "type": "record",
+  "name": "WeatherEvent",
+  "namespace": "dev.streamguard.weather",
+  "doc": "Version 2. Adds humidity, precipitation and source. Every new field has a default, so v2 consumers can still read v1 events (backward compatible).",
+  "fields": [
+    {"name": "event_id", "type": "string", "doc": "UUID. Used for idempotent processing."},
+    {"name": "city", "type": "string"},
+    {"name": "latitude", "type": "double"},
+    {"name": "longitude", "type": "double"},
+    {"name": "observed_at", "type": {"type": "long", "logicalType": "timestamp-millis"}},
+    {"name": "temperature_c", "type": "double"},
+    {"name": "wind_speed_kmh", "type": "double"},
+    {"name": "humidity_pct", "type": ["null", "double"], "default": null},
+    {"name": "precipitation_mm", "type": ["null", "double"], "default": null},
+    {"name": "source", "type": "string", "default": "unknown"}
+  ]
+}

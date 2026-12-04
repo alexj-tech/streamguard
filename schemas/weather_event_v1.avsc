@@ -1,0 +1,15 @@
+{
+  "type": "record",
+  "name": "WeatherEvent",
+  "namespace": "dev.streamguard.weather",
+  "doc": "One weather reading for one city at one point in time. Version 1.",
+  "fields": [
+    {"name": "event_id", "type": "string", "doc": "UUID. Used for idempotent processing."},
+    {"name": "city", "type": "string"},
+    {"name": "latitude", "type": "double"},
+    {"name": "longitude", "type": "double"},
+    {"name": "observed_at", "type": {"type": "long", "logicalType": "timestamp-millis"}},
+    {"name": "temperature_c", "type": "double"},
+    {"name": "wind_speed_kmh", "type": "double"}
+  ]
+}

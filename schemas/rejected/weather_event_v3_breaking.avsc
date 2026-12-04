@@ -1,0 +1,16 @@
+{
+  "type": "record",
+  "name": "WeatherEvent",
+  "namespace": "dev.streamguard.weather",
+  "doc": "Example of a BREAKING change, kept only for tests and the CI demo. It adds a required field with no default and changes temperature_c from double to string. The compatibility check must reject it.",
+  "fields": [
+    {"name": "event_id", "type": "string"},
+    {"name": "city", "type": "string"},
+    {"name": "country_code", "type": "string"},
+    {"name": "latitude", "type": "double"},
+    {"name": "longitude", "type": "double"},
+    {"name": "observed_at", "type": {"type": "long", "logicalType": "timestamp-millis"}},
+    {"name": "temperature_c", "type": "string"},
+    {"name": "wind_speed_kmh", "type": "double"}
+  ]
+}
